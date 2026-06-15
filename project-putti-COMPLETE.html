@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To My Putti ❤️</title>
+
+    <style>
+        body {
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+}
+
+        .hero {
+            height: 100vh;
+            background: url("./photos/sky-selfie.jpeg") center center/cover no-repeat;
+        }
+
+        .overlay {
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #F8F4EC;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        #typewriter {
+            max-width: 700px;
+            line-height: 1.8;
+            font-size: 20px;
+            min-height: 180px;
+        }
+
+        button {
+            background: #F8F4EC;
+            color: #0F0F0F;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .heart {
+            position: fixed;
+            color: #F8F4EC;
+            font-size: 20px;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="hero">
+
+    <div class="overlay">
+
+        <h1>To My Putti ❤️</h1>
+
+        <p id="typewriter"></p>
+
+        <button onclick="openWebsite()">
+            OPEN ✨
+        </button>
+
+        <button id="musicBtn"
+                onclick="toggleMusic()"
+                style="display:none;">
+            🔇 Stop Music
+        </button>
+        <button id="storyBtn"
+        onclick="openScrapbook()"
+        style="display:none;">
+    📖 Our Little Story
+</button>
+
+    </div>
+
+</div>
+
+<video id="music"
+       loop
+       style="display:none;">
+
+    <source src="music/endofbeginning.mp4"
+            type="video/mp4">
+
+</video>
+
+<div id="scrapbook" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#0F0F0F; justify-content:center; align-items:center; z-index:999;">
+
+<div style="background:#F8F4EC; width:80%; max-width:600px; padding:20px; border-radius:20px; text-align:center;">
+
+<div style="display:flex; justify-content:space-between; align-items:center;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2 id="pageTitle"></h2>
+
+    <button onclick="closeScrapbook()"
+            style="background:#0F0F0F;color:#F8F4EC;padding:10px 15px;">
+        ❌ Close
+    </button>
+</div>
+
+    
+</div>
+
+<img id="pageImage"
+     style="width:100%; max-height:350px; object-fit:cover; border-radius:15px;">
+
+<p id="pageCaption"></p>
+
+<button onclick="previousPage()">⬅ Previous</button>
+
+<button onclick="nextPage()">Next ➡</button>
+<br><br>
+
+<div id="giftButtons" style="display:none;">
+
+    <h3>🎁 Choose a Gift, Putti 🎁</h3>
+
+    <button onclick="showGift(1)">
+        💕 Pick-Up Lines
+    </button>
+
+    <button onclick="showGift(2)">
+        😂 Roast Room
+    </button>
+
+    <button onclick="showGift(3)">
+        💌 Secret Letter
+    </button>
+
+    <button onclick="showGift(4)">
+        🎥 Final Surprise
+    </button>
+
+</div>
+
+
+</div>
+
+</div>
+<div id="endingSection"
+     style="display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            min-height:100vh;
+            overflow-y:auto;
+            background:#0F0F0F;
+            color:#F8F4EC;
+            z-index:1000;
+            text-align:center;
+            padding-top:60px;">
+
+    <h1>🎂 Make a Wish, Putti 🎂</h1>
+
+    <p>Click the cake ❤️</p>
+
+    <button onclick="showFinalSurprise()"
+            style="font-size:60px;">
+        🎂
+    </button>
+
+    <div id="finalMessage"
+         style="display:none; margin-top:30px;">
+
+        <h2>💌</h2>
+
+        <p style="max-width:700px;
+                  margin:auto;
+                  line-height:1.8;">
+
+            `💌 SECRET LETTER 💌
+
+Dear Putti,
+Thank you for becoming one of my favourite chapters in life.
+Happy Birthday, Putti.
+May this year bring you all the happiness, love, and success you deserve.
+Love,
+Gosh ❤️`
+
+        </p>
+
+        <br>
+
+        <h3>🎥 One Last Surprise ❤️ "double click on back screen" below </h3>
+
+        <video controls width="70%">
+            <source src="videos/edit.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+</div>
+
+<script>
+
+window.onload = function () {
+
+    const text = `Hey Putti,
+
+Before you become older and pretend you're mature...
+
+I made something just for you.
+
+A little corner of the internet that belongs only to us.
+
+Ready?`;
+
+    let i = 0;
+
+    function typeWriter() {
+
+        if (i < text.length) {
+
+            document.getElementById("typewriter").innerHTML += text.charAt(i);
+
+            i++;
+
+            setTimeout(typeWriter, 50);
+        }
+    }
+
+    typeWriter();
+};
+
+function openWebsite() {
+
+    const music = document.getElementById("music");
+
+    music.play();
+
+    document.getElementById("musicBtn").style.display = "inline-block";
+
+    alert(
+        "For Putti ❤️\n\nBecause some people become memories, but you became home."
+    );
+
+    startHearts();
+    document.getElementById("storyBtn").style.display = "inline-block";
+}
+
+function startHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.bottom = "0";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 4000);
+
+    }, 300);
+}
+
+function toggleMusic() {
+
+    const music = document.getElementById("music");
+
+    const btn = document.getElementById("musicBtn");
+
+    if (music.paused) {
+
+        music.play();
+
+        btn.innerHTML = "🔇 Stop Music";
+
+    } else {
+
+        music.pause();
+
+        btn.innerHTML = "🔊 Play Music";
+    }
+}
+
+const memories = [
+{
+title:"Page 1",
+image:"./photos/special.jpeg",
+caption:"The day I realised you're stuck with me ❤️"
+},
+{
+title:"Page 2",
+image:"./photos/trip.jpeg",
+caption:"Adventures > Destinations 🌍"
+},
+{
+title:"Page 3",
+image:"./photos/cafe.jpeg",
+caption:"Cafe dates and endless talks ☕"
+},
+{
+title:"Page 4",
+image:"./photos/cake.jpeg",
+caption:"The birthday that became my favourite memory 🎂"
+},
+{
+title:"Page 5",
+image:"./photos/hug.jpeg",
+caption:"The hugs that fixed everything 🤍"
+},
+{
+title:"Page 6",
+image:"./photos/putti1.jpeg",
+caption:"One smile and my day got better ✨"
+},
+{
+title:"Page 7",
+image:"./photos/putti2.jpeg",
+caption:"Still my favourite person to annoy 😂"
+},
+{
+title:"Page 8",
+image:"./photos/event1.jpeg",
+caption:"Another memory I'd relive forever 🌸"
+},
+{
+title:"Page 9",
+image:"./photos/event2.jpeg",
+caption:"More laughs, more stories, more us ❤️"
+}
+];
+
+let currentPage = 0;
+
+function openScrapbook() {
+document.getElementById("scrapbook").style.display = "flex";
+showPage();
+}
+
+function showPage() {
+document.getElementById("pageTitle").innerHTML = memories[currentPage].title;
+document.getElementById("pageImage").src = memories[currentPage].image;
+document.getElementById("pageCaption").innerHTML = memories[currentPage].caption;
+if(currentPage === memories.length - 1){
+
+    document.getElementById("giftButtons").style.display = "block";
+
+}
+else{
+
+    document.getElementById("giftButtons").style.display = "none";
+
+}
+}
+
+function nextPage() {
+if(currentPage < memories.length-1){
+currentPage++;
+showPage();
+}
+}
+
+function previousPage() {
+if(currentPage > 0){
+currentPage--;
+showPage();
+}
+}
+
+function closeScrapbook() {
+
+    document.getElementById("scrapbook").style.display = "none";
+
+}
+
+function showGift(gift){
+
+    if(gift === 1){
+
+        alert(
+`💕 PICK-UP LINES 💕
+
+Are you WiFi?
+Because I feel disconnected whenever you're not around.
+
+You stole my heart...
+and my fries too.`
+        );
+
+    }
+
+    else if(gift === 2){
+
+        alert(
+`😂 ROAST ROOM 😂
+
+GHANNDHUUUUUUU 😂
+
+"I'll be roaming with boys only, what will you do?"
+
+"I'll not come to your house now also!"
+
+Yet somehow, I still end up missing you ❤️`
+        );
+
+    }
+
+    else if(gift === 3){
+
+        alert(
+`💌 SECRET LETTER 💌
+
+Thank you for becoming one of my favourite chapters.
+Through all the highs and lows, you've always been there. Some days were messy, some days were beautiful, but having you around made even the difficult moments easier to get through.
+"Meeting you has been one of the most beautiful and memorable parts of my life." Looking back at all our random trips, endless conversations, silly arguments, inside jokes, and little moments, I wouldn't trade them for anything.
+And if there's one thing I'll always be grateful for, it's this:
+you've kept me the happiest, even without realising it.
+
+For every laugh,
+every silly argument,
+every random trip,
+and every memory...
+
+Thank you for being you.
+Happy Birthday, Putti.
+
+Love,
+Gosh ❤️`
+        );
+
+    }
+
+else{
+
+    document.getElementById("endingSection").style.display = "block";
+
+}
+}
+function showFinalSurprise(){
+
+    const music = document.getElementById("music");
+
+    music.pause();
+
+    document.getElementById("musicBtn").innerHTML = "🔊 Play Music";
+
+    document.getElementById("finalMessage").style.display = "block";
+
+    alert(
+`🎉 HAPPY BIRTHDAY PUTTI 🎉
+
+Make a wish...
+
+This little website was made with love ❤️`
+    );
+}
+
+</script>
+</body>
+</html>
+
+```
